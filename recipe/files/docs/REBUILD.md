@@ -1,17 +1,17 @@
 # Rebuilding Harbor offline
 
-This archive is the complete build kit for `readystack/harbor:v2.16.0-CE-ubuntu24.04-r1`; it does not contain the image itself.
+This archive is the complete build kit for `readystack/harbor:v2.16.0-CE-ubuntu24.04-r2`; it does not contain the image itself.
 
 ## Requirements
 
 - linux/amd64 Docker with `buildx` 0.30 or later, plus `jq` and `tar` (VERIFY_OFFLINE.sh does not boot this image). BUILD_OFFLINE.sh needs no network access and builds with the network off; only `./VERIFY_OFFLINE.sh --online` contacts a registry (Docker Hub).
-- Hardware: ReadyStack reproduced this image on a 8-CPU host with 23.5 GB of memory, in about 4.3 minutes. A host with less memory may fail the build with `cannot allocate memory`.
+- Hardware: ReadyStack reproduced this image on a 8-CPU host with 23.5 GB of memory, in about 3 minutes. A host with less memory may fail the build with `cannot allocate memory`.
 
 ## Steps
 
 ```
-tar -xpzf ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r1.tar.gz   # -p keeps every file's mode: modes are build input
-cd v2.16.0-CE-ubuntu24.04-r1
+tar -xpzf ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r2.tar.gz   # -p keeps every file's mode: modes are build input
+cd v2.16.0-CE-ubuntu24.04-r2
 ./BUILD_OFFLINE.sh    # loads the pinned BuildKit from toolchain/, creates a fresh builder,
                       # builds --no-cache --network=none from vendored bases and sources,
                       # writes rebuilt.oci.tar + rebuilt.docker.tar
@@ -23,26 +23,26 @@ A Dockerfile `COPY` carries file modes into the image. Unpacked without `-p`, a 
 
 VERIFY_OFFLINE.sh does not boot this image: this image needs db, redis (not part of this archive); boot it with your own services as the admin handbook describes.
 
-Expected image digest: `sha256:b5147d42aaaf6036e8de3cd25960fbee87eab90069c9dbc869c3a16b35592d19` (recorded in `TARGET_DIGEST.txt`).
+Expected image digest: `sha256:4bb90508d58a7126b061f5f5c0932658ee1f776daa65f383cb343f18c6a35eb6` (recorded in `TARGET_DIGEST.txt`).
 
 ## The rebuild manifest (`rebuild.json`) and the verifier
 
 This archive is a ReadyStack Rebuild Bundle (specification v0.1, draft, Apache-2.0: https://github.com/ReadyStackFree/rebuild-bundle-spec). `rebuild.json`, at the top of the archive, is its manifest:
 
-- `subject.image_manifest_digest`: the linux/amd64 image the archive rebuilds, `sha256:b5147d42aaaf6036e8de3cd25960fbee87eab90069c9dbc869c3a16b35592d19`; `subject.name` is the release tag;
+- `subject.image_manifest_digest`: the linux/amd64 image the archive rebuilds, `sha256:4bb90508d58a7126b061f5f5c0932658ee1f776daa65f383cb343f18c6a35eb6`; `subject.name` is the release tag;
 - `engine`: the BuildKit image the build runs in, loaded from `toolchain/buildkit.tar` (never pulled), named by its image ID;
 - `inputs`: the Dockerfile, `SOURCE_DATE_EPOCH`, the mtime rule, and `tree_hash`, a hash over the path, mode and content of every file in the archive except `rebuild.json`, `CHECKSUMS.sha256` and `MANIFEST.txt`, so a changed, added or missing file is detected;
 - `bases`: each base image the Dockerfile names, the OCI layout under `bases/` that supplies it, and the digest that layout must hold.
 
-ReadyStack signs `rebuild.json` with its release key after the release gate and records the signature in the public Sigstore transparency log. The signature is made once the finished archive has passed that gate, so it is published beside the archive, not inside it: `ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r1.rebuild.json.sigstore`, at https://readystack.dev/api/kit/harbor/v2.16.0-CE-ubuntu24.04-r1/files/ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r1.rebuild.json.sigstore, with a copy of the manifest as `ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r1.rebuild.json` at the same address without `.sigstore`.
+ReadyStack signs `rebuild.json` with its release key after the release gate and records the signature in the public Sigstore transparency log. The signature is made once the finished archive has passed that gate, so it is published beside the archive, not inside it: `ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r2.rebuild.json.sigstore`, at https://readystack.dev/api/kit/harbor/v2.16.0-CE-ubuntu24.04-r2/files/ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r2.rebuild.json.sigstore, with a copy of the manifest as `ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r2.rebuild.json` at the same address without `.sigstore`.
 
 The reference verifier ships in this archive as `docs/rebuild-bundle/rebuild_bundle.py` (Python 3 standard library, Docker with `buildx`, and cosign to check the signature); the same file is published with the specification. Download the key and the signature next to the kit directory, not into it: a file added inside the kit changes the tree hash, and `validate` then refuses the kit. From the directory this archive extracts to:
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r1.rebuild.json.sigstore https://readystack.dev/api/kit/harbor/v2.16.0-CE-ubuntu24.04-r1/files/ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r1.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r1.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py verify   . --key ../cosign.pub --signature ../ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r1.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r2.rebuild.json.sigstore https://readystack.dev/api/kit/harbor/v2.16.0-CE-ubuntu24.04-r2/files/ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r2.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r2.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py verify   . --key ../cosign.pub --signature ../ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r2.rebuild.json.sigstore
 ```
 
 `validate` builds nothing: it checks the signature over `rebuild.json`, `CHECKSUMS.sha256`, the tree hash, every base layout's digest and the builder archive. `verify` then rebuilds with the builder container's network egress blocked (iptables through `sudo -n`) and proves the block from inside the builder before building; it exits 0 only when the rebuilt image digest equals `subject.image_manifest_digest`. Other exit codes: 1 the archive is not valid, 2 the rebuilt digest differs, 3 isolation could not be proven (a build with `--isolate none` always ends here, never as verified), 4 the build did not complete.
