@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:4bb90508d58a7126b061f5f5c0932658ee1f776daa65f383cb343f18c6a35eb6
-config_digest=sha256:fcbb866918d3e5bc72d56aa47785646b865e832c9a6d5b6ac4ce77a52d540aae
-tag=readystack/harbor:v2.16.0-CE-ubuntu24.04-r2
+image_manifest_digest=sha256:d9056c6b0fe60f9904feaa2f830b00389355a7a9f90e4beae4f32e27fa285860
+config_digest=sha256:9098ebd8101f8c76e8874f8cfe298d28835e918b40e68c4759e47e836c878fe9
+tag=readystack/harbor:v2.16.0-CE-ubuntu24.04-r3
 probe_port=8080
 probe_path=/api/v2.0/ping
 probe_timeout=600

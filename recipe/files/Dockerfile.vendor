@@ -20,7 +20,7 @@ RUN cd src && floor() { e=$(mktemp); cur=$(go list -mod=mod -m -f '{{.Version}}'
 RUN cd third_party/distribution && floor() { e=$(mktemp); cur=$(go list -mod=mod -m -f '{{.Version}}' "$1" 2>"$e") || { grep -q 'not a known dependency' "$e" && return 0; cat "$e" >&2; return 1; }; [ -n "$cur" ] || return 0; [ "$(printf '%s\n%s\n' "$cur" "$2" | sort -V | tail -1)" = "$cur" ] || go mod edit -require="$1@$2"; }; floor github.com/Azure/go-ntlmssp v0.1.1 && floor golang.org/x/net v0.62.0 && floor github.com/klauspost/compress v1.20.2 && floor github.com/satori/go.uuid v1.2.1-0.20181016170032-d91630c85102 && floor github.com/go-jose/go-jose/v4 v4.1.6 && floor google.golang.org/grpc v1.83.2 && floor go.opentelemetry.io/otel v1.47.0 && floor go.opentelemetry.io/otel/sdk v1.47.0 && floor go.opentelemetry.io/otel/trace v1.47.0 && \
     go mod tidy -e && go mod vendor
 RUN rm -f go.work go.work.sum && rm -rf .git node_modules
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS debvendor
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS debvendor
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \
     apt-get -y --download-only --no-install-recommends dist-upgrade && \
