@@ -64,6 +64,16 @@
       "min_version": "2.6.1-2ubuntu0.7",
       "package": "libexpat1",
       "reason": "CVE-2026-102633, CVE-2026-113351, CVE-2026-115506, CVE-2026-117610 \u2026: libexpat1 2.6.1-2ubuntu0.6 -> 2.6.1-2ubuntu0.7; chain 1211's image was built before the fix (G8 CONTRACT_FAIL 2026-11-24, medium_fixable 18)"
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "libssl3t64",
+      "reason": "USN-9466-1: libssl3t64 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
+    },
+    {
+      "min_version": "3.0.13-0ubuntu3.18",
+      "package": "openssl",
+      "reason": "USN-9466-1: openssl 3.0.13-0ubuntu3.17 -> 3.0.13-0ubuntu3.18"
     }
   ],
   "binaries_from_source": [
@@ -105,7 +115,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1384,
+  "chain_id": 1456,
   "dep_bumps": [
     {
       "module": "github.com/Azure/go-ntlmssp",
@@ -191,9 +201,9 @@
     "multi_module": true,
     "ref": "v2.16.0",
     "repo": "https://github.com/goharbor/harbor",
-    "source_date_epoch": 1796190711,
+    "source_date_epoch": 1796335228,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v2.16.0-CE-ubuntu24.04-r3 was cut (2026-12-02T05:51:51Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e69b1bfab9c9, dated 2026-11-10T09:35:30Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v2.16.0-CE-ubuntu24.04-r4 was cut (2026-12-03T22:00:28Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e69b1bfab9c9, dated 2026-11-10T09:35:30Z (source.commit_epoch).",
     "vendor_build": {
       "cmds": [
         "export NODE_OPTIONS=--max_old_space_size=4096",
