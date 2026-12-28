@@ -1,14 +1,14 @@
 {
   "bases": [
     {
-      "digest": "sha256:fb7cceb528b47141eccd9b60bf3cbd27d5ef5f8cf5b7d338bec866da495b50dc",
-      "layout": "bases/golang_1.27.4-bookworm_4fa7c968ba93.oci",
-      "ref": "golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea"
+      "digest": "sha256:98a349c745bacbe5a9d82c4bdf1547eae9ce476a7e40a950b9b3fde86dc958f4",
+      "layout": "bases/golang_1.27.5-bookworm_d4287285014a.oci",
+      "ref": "golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f"
     },
     {
-      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
-      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
-      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
+      "digest": "sha256:2cdbdced2e493da98397988c0b9d4da21e8d4e4294a9bda51ee17d2df95e246a",
+      "layout": "bases/ubuntu_24.04_71ce974fca84.oci",
+      "ref": "ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb"
     }
   ],
   "engine": {
@@ -21,16 +21,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796335228,
-    "tree_hash": "sha256:5ef4bc8e6717a64b2a98cfac7f8ec1fcb49c18bb14dc024f95576da51a5ff570"
+    "source_date_epoch": 1798428742,
+    "tree_hash": "sha256:4332d617977025f61f5d0c4ee4af68fd0ecd7a20ce728688027315834f748318"
   },
   "probe": {
     "skip": "this image needs db, redis (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:09d56015d73cb9a82a7365d58c1263c9f88c42cb2cc4a9f75b7f9af546d3e027",
-    "image_manifest_digest": "sha256:31d1d0eee52baa9fc9bc299e90a5a4ec8c9f8819653ca713c97008d0193cd601",
-    "name": "docker.io/readystack/harbor:v2.16.0-CE-ubuntu24.04-r4"
+    "config_digest": "sha256:75f03dcf6df49c82a798cdd0a0073e2beb9193eed0c25c5330f1607af22740a1",
+    "image_manifest_digest": "sha256:1ad81433eade1c0e1a144af87d908b4ac6416ab3cebdacea0087dd141089dcd4",
+    "name": "docker.io/readystack/harbor:v2.16.0-CE-ubuntu24.04-r5"
   }
 }

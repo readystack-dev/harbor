@@ -2,17 +2,15 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fharbor-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/harbor) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/harbor)](https://hub.docker.com/r/readystack/harbor) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/harbor) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fharbor-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/harbor) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/harbor)](https://hub.docker.com/r/readystack/harbor)
 
 # Harbor: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/harbor:v2.16.0-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/harbor:v2.16.0-CE-ubuntu24.04-r5`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v2.16.0-CE-ubuntu24.04-r4](https://github.com/readystack-dev/harbor/releases/tag/v2.16.0-CE-ubuntu24.04-r4)
-- Image: [`docker.io/readystack/harbor:v2.16.0-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/harbor/tags), manifest digest `sha256:31d1d0eee52baa9fc9bc299e90a5a4ec8c9f8819653ca713c97008d0193cd601`
+- Release: [v2.16.0-CE-ubuntu24.04-r5](https://github.com/readystack-dev/harbor/releases/tag/v2.16.0-CE-ubuntu24.04-r5)
+- Image: [`docker.io/readystack/harbor:v2.16.0-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/harbor/tags), manifest digest `sha256:346446ac19245533cb56b7dd5428f1a9d1e1530e63fef376fef86efabf364e33`
 - Product page: https://readystack.dev/products/harbor
-- Source and build recipe: https://readystack.dev/products/harbor/recipe
-- Build trail: https://readystack.dev/products/harbor/trail/v2.16.0-CE-ubuntu24.04-r4
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=harbor
 
 ## The image
@@ -29,23 +27,11 @@ A typical use: A company wants every image its clusters run to come from a regis
 
 From the upstream project's own description: https://github.com/goharbor/harbor, https://goharbor.io/.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-04 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 115 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`harbor`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-04; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/harbor.
-
 Harbor is distributed under its upstream licence (Apache-2.0); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [v2.16.0-CE-ubuntu24.04-r4 release](https://github.com/readystack-dev/harbor/releases/tag/v2.16.0-CE-ubuntu24.04-r4): `ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r4.tar.gz` (501.5 MB), SHA-256 `304e7d10a58accd6a78e19784936f79b258db0f8e2576df4ae11cd451093009f`.
+From the [v2.16.0-CE-ubuntu24.04-r5 release](https://github.com/readystack-dev/harbor/releases/tag/v2.16.0-CE-ubuntu24.04-r5): `ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r5.tar.gz` (505.9 MB), SHA-256 `43006de257b0a3ceae3d54f7623e9ccdc6f6ae959a39b5ebcf60935dcfead730`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +43,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r4.rebuild.json.sigstore ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r4.rebuild.json
+  --bundle ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r5.rebuild.json.sigstore ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r5.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r4.tar.gz
-cd v2.16.0-CE-ubuntu24.04-r4
+tar -xpzf ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r5.tar.gz
+cd v2.16.0-CE-ubuntu24.04-r5
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r4.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r5.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

@@ -1,15 +1,15 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "harbor",
-  "image": "readystack/harbor:v2.16.0-CE-ubuntu24.04-r4",
+  "image": "readystack/harbor:v2.16.0-CE-ubuntu24.04-r5",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/goharbor/harbor",
     "ref": "v2.16.0",
     "commit": "e69b1bfab9c945cdbddf74d04d19200011108af0",
-    "source_date_epoch": 1796335228,
-    "source_date_epoch_provenance": "the time release v2.16.0-CE-ubuntu24.04-r4 was cut (2026-12-03T22:00:28Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e69b1bfab9c9, dated 2026-11-10T09:35:30Z (source.commit_epoch).",
-    "builder_image": "golang:1.27.4-bookworm",
+    "source_date_epoch": 1798428742,
+    "source_date_epoch_provenance": "the time release v2.16.0-CE-ubuntu24.04-r5 was cut (2026-12-28T03:32:22Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e69b1bfab9c9, dated 2026-11-10T09:35:30Z (source.commit_epoch).",
+    "builder_image": "golang:1.27.5-bookworm",
     "go_version_required": "1.27.3",
     "multi_module": true,
     "_version_note": "v2.16.0 (2026-11-10, commit e69b1bfab9c9). src/go.mod says `go 1.27.3` with no toolchain line; Harbor's Makefile builds with GOBUILDIMAGE=golang:1.27.3. We build on golang:1.27.4-bookworm (newest 1.27 patch) with GOTOOLCHAIN=local. Chain 1112 (2026-11-18) kept the 2.15.4-era builder golang:1.26.11, which cannot satisfy `go 1.27.3`: `go mod tidy -e && go mod vendor` in the vendor stage exited 1 (assemble_kit).",
@@ -30,8 +30,8 @@
       ],
       "_note": "Runs ONLINE in the vendor stage, before go mod vendor, so its outputs are part of the vendored tree the offline stage rebuilds from. (1) go-swagger v0.33.1 generates src/server/v2.0/{models,restapi} from api/v2.0/swagger.yaml with Harbor's templates - the exact `make gen_apis` command; those packages are NOT committed and core does not compile without them. (2) The portal: make/photon/portal/Dockerfile's recipe run in-tree (src/portal/.nvmrc = v22.22.3, so node_version 22), then dist + swagger.json + the swagger-ui bundle are collected into readystack-portal/ and node_modules are deleted (the renderer only removes a top-level node_modules). (3) The registry: goharbor/distribution v2.8.3-harbor.3 (Makefile REGISTRY_SRC_TAG / DISTRIBUTION_SRC) cloned to third_party/distribution; it has its own go.mod (module github.com/docker/distribution, go 1.27.2) and becomes the second multi_module dir. generate-build-timestamp writes the build time into the portal bundle; that happens once, online, and the offline rebuild copies the vendored bundle, so the offline digest is unaffected.",
       "node_dist": {
-        "version": "22.23.5",
-        "sha256": "c54118104acc524633b5abe106bbf44a53126ec8b4e5fa105cb92b5d7de8a1a1"
+        "version": "22.24.0",
+        "sha256": "041b90ba23e6cdf953295aa9eb437e4eba1e161eb492d52b63c1860ae428a463"
       }
     },
     "_lint_note": "lint_apis (spectral) and gen_mocks are upstream CI steps, not build inputs, and are not run.",

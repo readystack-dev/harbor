@@ -1,26 +1,26 @@
 # GENERATED L-009 hermetic build (--network=none, SBOM+SLSA-attestation-producing).
 # Pinned bases from BASE_IMAGE_DIGESTS.lock; vendored Go tree + debs from Dockerfile.vendor.
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS build_harbor_core
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_harbor_core
 COPY vendored/harbor-src/ /src/
 WORKDIR /src/src
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796335228
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1798428742
 RUN go build -trimpath -ldflags='-s -w -X github.com/goharbor/harbor/src/pkg/version.GitCommit=e69b1bfa -X github.com/goharbor/harbor/src/pkg/version.ReleaseVersion=v2.16.0' -o /harbor_core ./core && /harbor_core -h
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS build_harbor_jobservice
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_harbor_jobservice
 COPY vendored/harbor-src/ /src/
 WORKDIR /src/src
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796335228
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1798428742
 RUN go build -trimpath -ldflags='-s -w' -o /harbor_jobservice ./jobservice && /harbor_jobservice -h >/dev/null 2>&1; test -x /harbor_jobservice
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS build_harbor_registryctl
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_harbor_registryctl
 COPY vendored/harbor-src/ /src/
 WORKDIR /src/src
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796335228
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1798428742
 RUN go build -trimpath -ldflags='-s -w' -o /harbor_registryctl ./registryctl && /harbor_registryctl -h
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS build_registry
+FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_registry
 COPY vendored/harbor-src/ /src/
 WORKDIR /src/third_party/distribution
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796335228
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1798428742
 RUN go build -trimpath -tags "include_oss include_gcs" -ldflags='-s -w -X github.com/docker/distribution/version.Revision=72e8fdc1ff9021b77e618568a967e4b53689ce32' -o /registry ./cmd/registry && /registry --version
-FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
+FROM ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb
 ENV DEBIAN_FRONTEND=noninteractive TZ=UTC LANG=C.UTF-8
 RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     set --; for f in /tmp/debs/*.deb; do [ -e "$f" ] && set -- "$@" "$f"; done; \
@@ -30,7 +30,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; } && \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
-ARG SOURCE_DATE_EPOCH=1796335228
+ARG SOURCE_DATE_EPOCH=1798428742
 RUN groupadd -r harbor && useradd -r -g harbor -d /harbor -m harbor && \
     mkdir -p /data /data/registry /data/secret /data/job_logs && chown -R harbor:harbor /data /data/registry /data/secret /data/job_logs && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
@@ -56,7 +56,7 @@ RUN chmod 755 /harbor/harbor_core; chmod 755 /harbor/harbor_jobservice; chmod 75
 LABEL org.opencontainers.image.title="Harbor"
 LABEL org.opencontainers.image.description="Harbor cloud native registry (core, jobservice, registry, portal) in one non-root image; external PostgreSQL and Redis"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/harbor"
-LABEL org.opencontainers.image.version="v2.16.0-CE-ubuntu24.04-r4"
+LABEL org.opencontainers.image.version="v2.16.0-CE-ubuntu24.04-r5"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL readystack.product="harbor"
