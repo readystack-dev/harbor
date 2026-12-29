@@ -86,14 +86,14 @@
       "reason": "CVE-2026-150246: passwd 1:4.13+dfsg1-4ubuntu3.2 -> 1:4.13+dfsg1-4ubuntu3.4"
     },
     {
-      "min_version": "8.5.0-2ubuntu10.17",
+      "min_version": "8.5.0-2ubuntu10.18",
       "package": "curl",
-      "reason": "CVE-2026-111951, CVE-2026-125700, CVE-2026-8926: curl 8.5.0-2ubuntu10.16 -> 8.5.0-2ubuntu10.17"
+      "reason": "UBUNTU-CVE-2026-8286: curl 8.5.0-2ubuntu10.17 -> 8.5.0-2ubuntu10.18"
     },
     {
-      "min_version": "8.5.0-2ubuntu10.17",
+      "min_version": "8.5.0-2ubuntu10.18",
       "package": "libcurl4t64",
-      "reason": "CVE-2026-111951, CVE-2026-125700, CVE-2026-8926: libcurl4t64 8.5.0-2ubuntu10.16 -> 8.5.0-2ubuntu10.17"
+      "reason": "UBUNTU-CVE-2026-8286: libcurl4t64 8.5.0-2ubuntu10.17 -> 8.5.0-2ubuntu10.18"
     },
     {
       "min_version": "14.2.0-4ubuntu2~24.04.2",
@@ -200,7 +200,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1795,
+  "chain_id": 1809,
   "dep_bumps": [
     {
       "module": "github.com/Azure/go-ntlmssp",
@@ -291,9 +291,9 @@
     "multi_module": true,
     "ref": "v2.16.0",
     "repo": "https://github.com/goharbor/harbor",
-    "source_date_epoch": 1798428742,
+    "source_date_epoch": 1798567439,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v2.16.0-CE-ubuntu24.04-r5 was cut (2026-12-28T03:32:22Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e69b1bfab9c9, dated 2026-11-10T09:35:30Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v2.16.0-CE-ubuntu24.04-r6 was cut (2026-12-29T18:03:59Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e69b1bfab9c9, dated 2026-11-10T09:35:30Z (source.commit_epoch).",
     "vendor_build": {
       "cmds": [
         "export NODE_OPTIONS=--max_old_space_size=4096",

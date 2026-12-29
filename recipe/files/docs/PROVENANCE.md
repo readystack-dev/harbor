@@ -1,4 +1,4 @@
-# Provenance — Harbor (`v2.16.0-CE-ubuntu24.04-r5`)
+# Provenance — Harbor (`v2.16.0-CE-ubuntu24.04-r6`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-go`; base image `ubuntu:24.04`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1798428742` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1798567439` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/harbor:v2.16.0-CE-ubuntu24.04-r5` — index digest `sha256:346446ac19245533cb56b7dd5428f1a9d1e1530e63fef376fef86efabf364e33` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:1ad81433eade1c0e1a144af87d908b4ac6416ab3cebdacea0087dd141089dcd4` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/harbor:v2.16.0-CE-ubuntu24.04-r6` — index digest `sha256:047a05dc821f07624621f7ed0ec1444f66f48b1eae627f83bda0c9f59cf82456` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:f3cd712a5172699cae841eb762e75b5339bf09220e096216261d6d10d0f3838d` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/harbor:v2.16.0-CE-ubuntu24.04-r5`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/harbor:v2.16.0-CE-ubuntu24.04-r6`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r5.trail.json`, published beside this archive and signed with the release key (`ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r5.trail.json.sigstore`), and readable at https://readystack.dev/products/harbor/trail/v2.16.0-CE-ubuntu24.04-r5.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r6.trail.json`, published beside this archive and signed with the release key (`ReadyStack-harbor-v2.16.0-CE-ubuntu24.04-r6.trail.json.sigstore`), and readable at https://readystack.dev/products/harbor/trail/v2.16.0-CE-ubuntu24.04-r6.
 

@@ -21,16 +21,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1798428742,
-    "tree_hash": "sha256:4332d617977025f61f5d0c4ee4af68fd0ecd7a20ce728688027315834f748318"
+    "source_date_epoch": 1798567439,
+    "tree_hash": "sha256:9b8e7fa40cd48c547c0a20e08f308a2485edb69b8895d86a26520f9da36f40af"
   },
   "probe": {
     "skip": "this image needs db, redis (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:75f03dcf6df49c82a798cdd0a0073e2beb9193eed0c25c5330f1607af22740a1",
-    "image_manifest_digest": "sha256:1ad81433eade1c0e1a144af87d908b4ac6416ab3cebdacea0087dd141089dcd4",
-    "name": "docker.io/readystack/harbor:v2.16.0-CE-ubuntu24.04-r5"
+    "config_digest": "sha256:d2339f536a818656ce94ef20c7b8d72073a0552d0907cb9c67977698cf98bebf",
+    "image_manifest_digest": "sha256:f3cd712a5172699cae841eb762e75b5339bf09220e096216261d6d10d0f3838d",
+    "name": "docker.io/readystack/harbor:v2.16.0-CE-ubuntu24.04-r6"
   }
 }
